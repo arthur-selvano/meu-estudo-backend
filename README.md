@@ -64,11 +64,14 @@ openssl rand -base64 64                        # Jwt__Key
 # 3. Suba o PostgreSQL (cria as tabelas via init.sql no primeiro start)
 docker compose up -d
 
-# 4. Carregue as variáveis no shell e execute a API
-set -a; source .env; set +a
+# 4. Execute a API
 dotnet restore
 dotnet run --project MeuEstudo.Api
 ```
+
+Em Development a API carrega o `.env` da raiz do repositório automaticamente,
+inclusive quando executada pela IDE. Não é necessário `source` manual; variáveis
+já definidas no ambiente têm precedência sobre o arquivo.
 
 A API fica disponível em:
 
@@ -98,6 +101,9 @@ desenvolvimento local**. Não use essa configuração em produção.
 - `MeuEstudo.Api/appsettings.Development.json` não contém senhas nem chaves.
 - Segredos vêm de **variáveis de ambiente** (ou do secret manager da plataforma).
 - O `.env` é ignorado pelo Git. O `.env.example` documenta as variáveis sem valores reais.
+- Em Development a API carrega o `.env` da raiz do repositório automaticamente
+  (`DotEnvLoader`), sem sobrescrever variáveis já presentes no ambiente. Em
+  Production o arquivo não é lido.
 
 ### Variáveis necessárias
 

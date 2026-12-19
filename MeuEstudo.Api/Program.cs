@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Threading.RateLimiting;
+using MeuEstudo.Api.Configuration;
 using MeuEstudo.Api.Hubs;
 using MeuEstudo.Api.Middlewares;
 using MeuEstudo.Api.Notifications;
@@ -13,6 +14,11 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.FileProviders;
+
+// Precisa rodar antes do CreateBuilder: o provedor de variáveis de ambiente
+// (inclusive ConnectionStrings__DefaultConnection e Jwt__Key) é lido na criação
+// do builder. Em Development, permite rodar pela IDE sem source manual do .env.
+DotEnvLoader.CarregarSeDesenvolvimento();
 
 var builder = WebApplication.CreateBuilder(args);
 
